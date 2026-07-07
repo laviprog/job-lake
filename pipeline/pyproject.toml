@@ -1,0 +1,11 @@
+[project]
+name = "pipeline"
+version = "0.1.0"
+description = "Airflow DAGs and Spark jobs (dev-time dependencies)"
+requires-python = "==3.14.*"
+dependencies = [
+    # keep in sync with docker/airflow/Dockerfile
+    "apache-airflow==3.2.2",
+    "apache-airflow-providers-apache-spark>=6.2.0",
+    "pyspark==4.1.2",
+]
