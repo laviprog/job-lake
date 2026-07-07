@@ -19,6 +19,7 @@ dev = [
 [tool.uv.workspace]
 members = [
     "services/*",
+    "pipeline",
 ]
 
 [tool.pytest.ini_options]

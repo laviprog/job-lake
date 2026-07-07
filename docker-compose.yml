@@ -1,0 +1,415 @@
+x-airflow-common: &airflow-common
+  build: docker/airflow
+  environment: &airflow-common-env
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/airflow_db
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_API_SECRET_KEY:-change-me}
+    REPO_ROOT: ${PWD}
+  user: "${AIRFLOW_UID:-50000}:0"
+  volumes:
+    - ./pipeline/dags:/opt/airflow/dags
+    - ./pipeline/spark:/opt/spark-apps
+    - ./data/logs/airflow:/opt/airflow/logs
+  networks:
+    - job-lake-network
+  depends_on: &airflow-common-depends-on
+    postgres:
+      condition: service_healthy
+
+x-lakekeeper-common: &lakekeeper-env
+  LAKEKEEPER__PG_ENCRYPTION_KEY: ${LAKEKEEPER_PG_ENCRYPTION_KEY:-This-is-NOT-secure-change-me}
+  LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
+  LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
+  RUST_LOG: info
+
+services:
+  postgres:
+    image: postgres:17
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-joblake}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-joblake}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - job-lake-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-joblake}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/logs /opt/airflow/dags
+        chown -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/logs
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
+    user: "0:0"
+    restart: "no"
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/api/v2/version" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    environment:
+      <<: *airflow-common-env
+      AIRFLOW_CONN_SPARK_DEFAULT: spark://spark-master:7077
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"' ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"' ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  rustfs:
+    image: rustfs/rustfs:1.0.0-beta.8
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
+    volumes:
+      - ./data/rustfs:/data
+    networks:
+      - job-lake-network
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:9000/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  rustfs-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        mc alias set rustfs http://rustfs:9000 ${RUSTFS_ACCESS_KEY:-admin} ${RUSTFS_SECRET_KEY:-adminadmin}
+        mc mb --ignore-existing rustfs/${JOBLAKE_BUCKET:-joblake}
+    networks:
+      - job-lake-network
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    restart: "no"
+
+  lakekeeper-migrate:
+    image: quay.io/lakekeeper/catalog:v0.13.1
+    environment: *lakekeeper-env
+    command: [ "migrate" ]
+    networks:
+      - job-lake-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  lakekeeper:
+    image: quay.io/lakekeeper/catalog:v0.13.1
+    ports:
+      - "127.0.0.1:8181:8181"
+    environment: *lakekeeper-env
+    command: [ "serve" ]
+    networks:
+      - job-lake-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      lakekeeper-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "/home/nonroot/lakekeeper", "healthcheck" ]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  lakekeeper-bootstrap:
+    image: curlimages/curl:8.14.1
+    command:
+      - -s
+      - -o
+      - /dev/null
+      - -w
+      - "lakekeeper bootstrap: %{http_code}\n"
+      - -X
+      - POST
+      - http://lakekeeper:8181/management/v1/bootstrap
+      - -H
+      - "Content-Type: application/json"
+      - --data
+      - '{"accept-terms-of-use": true}'
+    networks:
+      - job-lake-network
+    depends_on:
+      lakekeeper:
+        condition: service_healthy
+    restart: "no"
+
+  lakekeeper-warehouse:
+    image: curlimages/curl:8.14.1
+    command:
+      - -s
+      - -o
+      - /dev/null
+      - -w
+      - "lakekeeper warehouse creation: %{http_code}\n"
+      - -X
+      - POST
+      - http://lakekeeper:8181/management/v1/warehouse
+      - -H
+      - "Content-Type: application/json"
+      - --data
+      - >-
+        {
+          "warehouse-name": "${JOBLAKE_WAREHOUSE:-joblake}",
+          "project-id": "00000000-0000-0000-0000-000000000000",
+          "storage-profile": {
+            "type": "s3",
+            "bucket": "${JOBLAKE_BUCKET:-joblake}",
+            "key-prefix": "warehouse",
+            "endpoint": "http://rustfs:9000",
+            "region": "${AWS_REGION:-us-east-1}",
+            "path-style-access": true,
+            "flavor": "s3-compat",
+            "sts-enabled": false
+          },
+          "storage-credential": {
+            "type": "s3",
+            "credential-type": "access-key",
+            "access-key-id": "${RUSTFS_ACCESS_KEY:-admin}",
+            "secret-access-key": "${RUSTFS_SECRET_KEY:-adminadmin}"
+          }
+        }
+    networks:
+      - job-lake-network
+    depends_on:
+      lakekeeper:
+        condition: service_healthy
+      lakekeeper-bootstrap:
+        condition: service_completed_successfully
+      rustfs-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  spark-master:
+    build: docker/spark
+    ports:
+      - "127.0.0.1:8000:8080"
+      - "127.0.0.1:7077:7077"
+    environment: &spark-common-env
+      SPARK_NO_DAEMONIZE: "true"
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:29092}
+      KAFKA_TOPIC_RAW: ${KAFKA_TOPIC_RAW:-joblake.raw.vacancies}
+      JOBLAKE_WAREHOUSE: ${JOBLAKE_WAREHOUSE:-joblake}
+      ICEBERG_REST_URI: ${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://rustfs:9000}
+      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-admin}
+      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    volumes:
+      - ./pipeline/spark:/opt/spark-apps
+      - ./data/spark:/opt/spark-data
+    networks:
+      - job-lake-network
+    depends_on:
+      lakekeeper:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  spark-worker:
+    build: docker/spark
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment: *spark-common-env
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    volumes:
+      - ./pipeline/spark:/opt/spark-apps
+      - ./data/spark:/opt/spark-data
+    networks:
+      - job-lake-network
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    restart: unless-stopped
+
+  trino:
+    image: trinodb/trino:480
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - ./docker/trino/catalog:/etc/trino/catalog:ro
+    networks:
+      - job-lake-network
+    depends_on:
+      lakekeeper:
+        condition: service_healthy
+      lakekeeper-warehouse:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:8080/v1/info | grep -q '\"starting\":false'" ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:8.2.2
+    ports:
+      - "127.0.0.1:9092:9092"
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - ./data/kafka:/var/lib/kafka/data
+    networks:
+      - job-lake-network
+    healthcheck:
+      test: [ "CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092 > /dev/null 2>&1" ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    ports:
+      - "127.0.0.1:9090:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: job-lake
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:29092}
+      DYNAMIC_CONFIG_ENABLED: "true"
+    networks:
+      - job-lake-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: .
+      dockerfile: services/agent/Dockerfile
+    ports:
+      - "127.0.0.1:8088:8080"
+    networks:
+      - job-lake-network
+    depends_on:
+      trino:
+        condition: service_healthy
+    restart: unless-stopped
+
+  collector:
+    build:
+      context: .
+      dockerfile: services/collector/Dockerfile
+    networks:
+      - job-lake-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: services/dashboard/Dockerfile
+    ports:
+      - "127.0.0.1:8501:8501"
+    networks:
+      - job-lake-network
+    depends_on:
+      trino:
+        condition: service_healthy
+#      agent:
+#        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  job-lake-network:
+    name: job-lake-network
+    driver: bridge
