@@ -11,16 +11,14 @@ COPY services/dashboard/pyproject.toml services/dashboard/
 COPY pipeline/pyproject.toml pipeline/
 COPY libs/common/pyproject.toml libs/common/
 
-RUN uv sync --frozen --no-dev --no-install-workspace --package agent
+RUN uv sync --frozen --no-dev --no-install-workspace --package joblake-agent
 
 # source layer
 COPY libs/ libs/
 COPY services/agent/ services/agent/
-RUN uv sync --frozen --no-dev --package agent
+RUN uv sync --frozen --no-dev --package joblake-agent
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
-WORKDIR /app/services/agent
-
-CMD ["python", "-m", "src.main"]
+CMD ["python", "-m", "joblake_agent.main"]

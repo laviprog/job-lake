@@ -1,5 +1,5 @@
 [project]
-name = "job-lake"
+name = "joblake"
 version = "0.1.0"
 description = "..."
 readme = "README.md"
@@ -27,10 +27,6 @@ testpaths = ["libs/*/tests", "services/*/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.coverage.run]
-# Workspace has many source roots. coverage only lists never-imported files when the
-# source entry is the package root itself (it won't descend through non-package dirs
-# like libs/ or services/), so point at each member's src/ directly. Add a line here
-# when a new member gains source code.
 source = [
     "libs/common/src",
     "services/agent/src",

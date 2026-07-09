@@ -1,9 +1,12 @@
 [project]
-name = "pipeline"
+name = "joblake-pipeline"
 version = "0.1.0"
 description = "Airflow DAGs and Spark jobs (dev-time dependencies)"
 requires-python = "==3.14.*"
-dependencies = [
+dependencies = []
+
+[dependency-groups]
+dev = [
     "apache-airflow==3.2.2",
     "apache-airflow-providers-docker>=4.5.7",
     "pyspark==4.1.2",
