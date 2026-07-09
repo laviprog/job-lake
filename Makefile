@@ -1,27 +1,75 @@
-.PHONY: help lint format typecheck test coverage check
+.DEFAULT_GOAL := help
 
-help:
-	@echo "Targets:"
-	@echo "  lint       Run ruff check"
-	@echo "  format     Run ruff format"
-	@echo "  typecheck  Run ty check"
-	@echo "  test       Run test suite"
-	@echo "  coverage   Run test suite with coverage report"
-	@echo "  check      Run lint, typecheck and tests"
+COMPOSE := docker compose
 
-lint:
-	uv run ruff check .
+.PHONY: help
+help: ## Show available commands
+	@echo "Usage: make <target>"
+	@echo ""
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
-format:
-	uv run ruff format .
+.PHONY: install
+install: ## Install all dependencies (including dev)
+	uv sync --all-packages
 
-typecheck:
+.PHONY: env
+env: ## Create .env from .env.example (if missing)
+	@test -f .env && echo ".env already exists" || (cp .env.example .env && echo ".env created")
+
+.PHONY: hooks
+hooks: ## Install pre-commit hooks
+	uv run pre-commit install
+
+.PHONY: lint
+lint: ## Check code style (ruff)
+	uv run ruff check
+	uv run ruff format --check
+
+.PHONY: format
+format: ## Auto-fix style and format code
+	uv run ruff check --fix
+	uv run ruff format
+
+.PHONY: typecheck
+typecheck: ## Run static type checking (ty)
 	uv run ty check
 
-test:
-	uv run pytest
+.PHONY: test
+test: ## Run tests with coverage
+	uv run pytest -v
 
-coverage:
+.PHONY: check
+check: lint typecheck test ## Run all checks (lint + typecheck + test)
+
+.PHONY: pre-commit
+pre-commit: ## Run pre-commit hooks on all files
+	uv run pre-commit run --all-files
+
+.PHONY: build
+build: ## Build the Docker image
+	$(COMPOSE) build
+
+.PHONY: up
+up: ## Start the service in the background
+	$(COMPOSE) up -d
+
+.PHONY: down
+down: ## Stop and remove containers
+	$(COMPOSE) down
+
+.PHONY: restart
+restart: down up ## Restart the service
+
+.PHONY: logs
+logs: ## Tail service logs
+	$(COMPOSE) logs -ft --tail 100
+
+.PHONY: coverage
+coverage: ## Run test suite with coverage report
 	uv run pytest --cov --cov-report=term-missing
 
-check: lint typecheck test
+.PHONY: clean
+clean: ## Remove caches and build artifacts
+	rm -rf .pytest_cache .ruff_cache .coverage htmlcov
+	find . -type d -name "__pycache__" -not -path "./.venv/*" -exec rm -rf {} +

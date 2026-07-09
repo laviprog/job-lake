@@ -11,16 +11,14 @@ COPY services/dashboard/pyproject.toml services/dashboard/
 COPY pipeline/pyproject.toml pipeline/
 COPY libs/common/pyproject.toml libs/common/
 
-RUN uv sync --frozen --no-dev --no-install-workspace --package joblake_collector
+RUN uv sync --frozen --no-dev --no-install-workspace --package joblake-collector
 
 # source layer
 COPY libs/ libs/
 COPY services/collector/ services/collector/
-RUN uv sync --frozen --no-dev --package joblake_collector
+RUN uv sync --frozen --no-dev --package joblake-collector
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
-WORKDIR /app/services/collector
-
-CMD ["python", "-m", "src.main"]
+CMD ["python", "-m", "joblake_collector.main"]

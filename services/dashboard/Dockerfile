@@ -11,16 +11,14 @@ COPY services/dashboard/pyproject.toml services/dashboard/
 COPY pipeline/pyproject.toml pipeline/
 COPY libs/common/pyproject.toml libs/common/
 
-RUN uv sync --frozen --no-dev --no-install-workspace --package dashboard
+RUN uv sync --frozen --no-dev --no-install-workspace --package joblake-dashboard
 
 # source layer
 COPY libs/ libs/
 COPY services/dashboard/ services/dashboard/
-RUN uv sync --frozen --no-dev --package dashboard
+RUN uv sync --frozen --no-dev --package joblake-dashboard
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
-WORKDIR /app/services/dashboard
-
-CMD ["python", "-m", "src.main"]
+CMD ["python", "-m", "joblake_dashboard.main"]
