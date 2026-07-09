@@ -1,19 +1,52 @@
+# Version control
 .git
+.gitignore
+
+# CI / project meta
+.github
+.pre-commit-config.yaml
+LICENSE
+
+# IDE / editor
 .idea
 .vscode
-.venv
-.dockerignore
+
+# Docs
+docs/
 assets/
-data/
+README.md
+
+# Docker (avoid recursive context)
 /docker
 docker-compose.yml
-.gitignore
-README.md
-.python-version
+.dockerignore
+
+# Python bytecode & build artifacts
 __pycache__/
-*.pyc
-.env.example
-.pre-commit-config.yaml
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Tests
+**/tests
+
+# Coverage reports
 .coverage
-LICENSE
-Makefile
+htmlcov/
+
+# Local runtime data & secrets
+data/
+.env
+
+# OS files
+.DS_Store

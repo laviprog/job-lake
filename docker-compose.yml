@@ -1,5 +1,6 @@
 x-airflow-common: &airflow-common
   build: docker/airflow
+  image: joblake/airflow:3.2.2
   environment: &airflow-common-env
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/airflow_db
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -9,23 +10,15 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_API_SECRET_KEY:-change-me}
-    REPO_ROOT: ${PWD}
   user: "${AIRFLOW_UID:-50000}:0"
   volumes:
     - ./pipeline/dags:/opt/airflow/dags
-    - ./pipeline/spark:/opt/spark-apps
     - ./data/logs/airflow:/opt/airflow/logs
   networks:
     - job-lake-network
   depends_on: &airflow-common-depends-on
     postgres:
       condition: service_healthy
-
-x-lakekeeper-common: &lakekeeper-env
-  LAKEKEEPER__PG_ENCRYPTION_KEY: ${LAKEKEEPER_PG_ENCRYPTION_KEY:-This-is-NOT-secure-change-me}
-  LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
-  LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
-  RUST_LOG: info
 
 services:
   postgres:
@@ -87,7 +80,9 @@ services:
     command: scheduler
     environment:
       <<: *airflow-common-env
-      AIRFLOW_CONN_SPARK_DEFAULT: spark://spark-master:7077
+    networks:
+      - job-lake-network
+      - docker-proxy-net
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -113,6 +108,18 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+    restart: unless-stopped
+
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.4.2
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      POST: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - docker-proxy-net
     restart: unless-stopped
 
   rustfs:
@@ -153,22 +160,15 @@ services:
         condition: service_healthy
     restart: "no"
 
-  lakekeeper-migrate:
-    image: quay.io/lakekeeper/catalog:v0.13.1
-    environment: *lakekeeper-env
-    command: [ "migrate" ]
-    networks:
-      - job-lake-network
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: "no"
-
   lakekeeper:
     image: quay.io/lakekeeper/catalog:v0.13.1
     ports:
       - "127.0.0.1:8181:8181"
-    environment: *lakekeeper-env
+    environment: &lakekeeper-env
+      LAKEKEEPER__PG_ENCRYPTION_KEY: ${LAKEKEEPER_PG_ENCRYPTION_KEY:-This-is-NOT-secure-change-me}
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
+      RUST_LOG: info
     command: [ "serve" ]
     networks:
       - job-lake-network
@@ -184,6 +184,17 @@ services:
       retries: 10
       start_period: 5s
     restart: unless-stopped
+
+  lakekeeper-migrate:
+    image: quay.io/lakekeeper/catalog:v0.13.1
+    environment: *lakekeeper-env
+    command: [ "migrate" ]
+    networks:
+      - job-lake-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
 
   lakekeeper-bootstrap:
     image: curlimages/curl:8.14.1
@@ -254,30 +265,26 @@ services:
     restart: "no"
 
   spark-master:
-    build: docker/spark
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    image: joblake/spark:4.1.2
     ports:
       - "127.0.0.1:8000:8080"
       - "127.0.0.1:7077:7077"
-    environment: &spark-common-env
-      SPARK_NO_DAEMONIZE: "true"
-      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:29092}
-      KAFKA_TOPIC_RAW: ${KAFKA_TOPIC_RAW:-joblake.raw.vacancies}
-      JOBLAKE_WAREHOUSE: ${JOBLAKE_WAREHOUSE:-joblake}
-      ICEBERG_REST_URI: ${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}
-      S3_ENDPOINT: ${S3_ENDPOINT:-http://rustfs:9000}
-      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-admin}
-      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
-      AWS_REGION: ${AWS_REGION:-us-east-1}
+#    environment: &spark-common-env
+#      SPARK_NO_DAEMONIZE: "true"
+#      JOBLAKE_WAREHOUSE: ${JOBLAKE_WAREHOUSE:-joblake}
+#      ICEBERG_REST_URI: ${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}
+#      S3_ENDPOINT: ${S3_ENDPOINT:-http://rustfs:9000}
+#      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-admin}
+#      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
+#      AWS_REGION: ${AWS_REGION:-us-east-1}
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
-    volumes:
-      - ./pipeline/spark:/opt/spark-apps
-      - ./data/spark:/opt/spark-data
     networks:
       - job-lake-network
     depends_on:
       lakekeeper:
-        condition: service_healthy
-      kafka:
         condition: service_healthy
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:8080" ]
@@ -287,14 +294,14 @@ services:
     restart: unless-stopped
 
   spark-worker:
-    build: docker/spark
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    image: joblake/spark:4.1.2
     ports:
       - "127.0.0.1:8081:8081"
-    environment: *spark-common-env
+#    environment: *spark-common-env
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
-    volumes:
-      - ./pipeline/spark:/opt/spark-apps
-      - ./data/spark:/opt/spark-data
     networks:
       - job-lake-network
     depends_on:
@@ -323,57 +330,11 @@ services:
       start_period: 30s
     restart: unless-stopped
 
-  kafka:
-    image: confluentinc/cp-kafka:8.2.2
-    ports:
-      - "127.0.0.1:9092:9092"
-    environment:
-      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
-      KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://0.0.0.0:9092
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_NUM_PARTITIONS: 1
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
-    volumes:
-      - ./data/kafka:/var/lib/kafka/data
-    networks:
-      - job-lake-network
-    healthcheck:
-      test: [ "CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092 > /dev/null 2>&1" ]
-      interval: 10s
-      timeout: 10s
-      retries: 10
-      start_period: 30s
-    restart: unless-stopped
-
-  kafka-ui:
-    image: provectuslabs/kafka-ui:v0.7.2
-    ports:
-      - "127.0.0.1:9090:8080"
-    environment:
-      KAFKA_CLUSTERS_0_NAME: job-lake
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka:29092}
-      DYNAMIC_CONFIG_ENABLED: "true"
-    networks:
-      - job-lake-network
-    depends_on:
-      kafka:
-        condition: service_healthy
-    restart: unless-stopped
-
   agent:
     build:
       context: .
       dockerfile: services/agent/Dockerfile
+    image: joblake/agent:0.0.1
     ports:
       - "127.0.0.1:8088:8080"
     networks:
@@ -381,23 +342,19 @@ services:
     depends_on:
       trino:
         condition: service_healthy
-    restart: unless-stopped
-
-  collector:
-    build:
-      context: .
-      dockerfile: services/collector/Dockerfile
-    networks:
-      - job-lake-network
-    depends_on:
-      kafka:
-        condition: service_healthy
+#    healthcheck:
+#      test: [ "CMD", "curl", "-f", "http://localhost:8080/healthcheck" ]
+#      interval: 10s
+#      timeout: 10s
+#      retries: 10
+#      start_period: 30s
     restart: unless-stopped
 
   dashboard:
     build:
       context: .
       dockerfile: services/dashboard/Dockerfile
+    image: joblake/dashboard:0.0.1
     ports:
       - "127.0.0.1:8501:8501"
     networks:
@@ -413,3 +370,6 @@ networks:
   job-lake-network:
     name: job-lake-network
     driver: bridge
+  docker-proxy-net:
+    name: docker-proxy-net
+    internal: true
