@@ -4,9 +4,7 @@ version = "0.1.0"
 description = "..."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = [
-    "pydantic-settings>=2.14.2",
-]
+dependencies = []
 
 [dependency-groups]
 dev = [
@@ -18,12 +16,13 @@ dev = [
 
 [tool.uv.workspace]
 members = [
+    "libs/*",
     "services/*",
     "pipeline",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["services/*/tests"]
+testpaths = ["libs/*/tests", "services/*/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]
