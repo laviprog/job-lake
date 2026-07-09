@@ -10,6 +10,7 @@ dependencies = []
 dev = [
     "pre-commit>=4.6.0",
     "pytest>=9.1.1",
+    "pytest-cov>=7.0.0",
     "ruff>=0.15.20",
     "ty>=0.0.56",
 ]
@@ -24,6 +25,26 @@ members = [
 [tool.pytest.ini_options]
 testpaths = ["libs/*/tests", "services/*/tests"]
 addopts = "--import-mode=importlib"
+
+[tool.coverage.run]
+# Workspace has many source roots. coverage only lists never-imported files when the
+# source entry is the package root itself (it won't descend through non-package dirs
+# like libs/ or services/), so point at each member's src/ directly. Add a line here
+# when a new member gains source code.
+source = [
+    "libs/common/src",
+    "services/agent/src",
+    "services/collector/src",
+    "services/dashboard/src",
+    "pipeline/spark",
+]
+branch = true
+relative_files = true
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
 
 [tool.ruff]
 line-length = 100
