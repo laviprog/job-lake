@@ -3,7 +3,7 @@ name = "joblake"
 version = "0.1.0"
 description = "..."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = []
 
 [dependency-groups]
@@ -17,21 +17,17 @@ dev = [
 
 [tool.uv.workspace]
 members = [
-    "libs/*",
     "services/*",
     "pipeline",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["libs/*/tests", "services/*/tests"]
+testpaths = ["libs/*/tests", "services/*/tests", "pipeline/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.coverage.run]
 source = [
-    "libs/common/src",
-    "services/agent/src",
     "services/collector/src",
-    "services/dashboard/src",
     "pipeline/spark",
 ]
 branch = true
@@ -44,7 +40,7 @@ skip_covered = false
 
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py313"
 
 
 [tool.ruff.lint]
@@ -57,7 +53,7 @@ indent-style = "space"
 line-ending = "auto"
 
 [tool.ty.environment]
-python-version = "3.14"
+python-version = "3.13"
 
 [tool.ty.terminal]
 error-on-warning = true

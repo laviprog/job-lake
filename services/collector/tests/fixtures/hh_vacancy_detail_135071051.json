@@ -1,0 +1,138 @@
+{
+  "id": "135071051",
+  "premium": false,
+  "billing_type": {
+    "id": "standard",
+    "name": "Стандарт"
+  },
+  "relations": [],
+  "name": "Middle / Middle+ Fullstack Developer",
+  "insider_interview": null,
+  "response_letter_required": false,
+  "area": {
+    "id": "159",
+    "name": "Астана",
+    "url": "https://api.hh.ru/areas/159"
+  },
+  "salary": {
+    "from": null,
+    "to": 3500,
+    "currency": "EUR",
+    "gross": false
+  },
+  "salary_range": {
+    "from": null,
+    "to": 3500,
+    "currency": "EUR",
+    "gross": false,
+    "mode": {
+      "id": "MONTH",
+      "name": "За месяц"
+    },
+    "frequency": {
+      "id": "TWICE_PER_MONTH",
+      "name": "Два раза в месяц"
+    }
+  },
+  "type": {
+    "id": "open",
+    "name": "Открытая"
+  },
+  "address": null,
+  "allow_messages": true,
+  "experience": {
+    "id": "between3And6",
+    "name": "От 3 до 6 лет"
+  },
+  "department": null,
+  "show_contacts": false,
+  "contacts": null,
+  "description": "<p><strong>Приветствую, наш будущий коллега! </strong>Меня зовут Екатерина, и я буду рада познакомиться с тобой поближе и обсудить все детали вакансии.</p> <p>Наша компания — одна из первых в мире клинических исследований, кто полностью окунулся в Agile. Сейчас мы активно растем, и в нашу живую, энергичную команду нам нужен <strong>Vue.js Developer (Middle / Middle+)</strong>.</p> <p><strong>Что мы можем тебе предложить:</strong></p> <ul> <li> <p><strong>Полную удаленку</strong> и гибкий график — можешь начинать день тогда, когда тебе удобно, и работать из любой точки мира;</p> </li> <li> <p>Работу в сильной команде профессионалов, где твои успехи празднуют как свои, а руководство — адекватное и лояльное;</p> </li> <li> <p>Реальные интересные задачи, где ты можешь предлагать свежие идеи и влиять на реализацию, а не просто «кодить по ТЗ»;</p> </li> <li> <p>Конкурентную заработную плату, которая будет расти вместе с тобой.</p> </li> </ul> <p><strong>Чем предстоит заниматься:</strong></p> <ul> <li> <p>Разрабатывать и развивать интерфейсы нашей платформы, используя <strong>Vue.js</strong> (у нас в ходу также <strong>Quasar Framework</strong> и <strong>DevExtreme</strong>);</p> </li> <li> <p>Работать в связке с бэкендом на <strong>.Net Core / C#</strong> — писать запросы, хранимые процедуры, проектировать логику;</p> </li> <li> <p>Верстать адаптивные и мобильные интерфейсы на <strong>CSS</strong>, чтобы продукт был удобен на любых устройствах;</p> </li> <li> <p>Взаимодействовать с базами данных (<strong>SQL</strong>, а также <strong>Firebird</strong> и/или <strong>MongoDB</strong> — будет плюсом);</p> </li> <li> <p>Внедрять Agile-подходы в повседневную разработку, участвовать в жизни команды и вносить вклад в общий результат.</p> </li> </ul> <p><strong>Что мы хотим видеть в тебе:</strong></p> <ul> <li> <p>Опыт разработки от 3-х лет;</p> </li> <li> <p>Отличное владение любым JS-фреймворком (мы отдадим предпочтение <strong>Vue.js</strong>);</p> </li> <li> <p>Технический склад ума, системное мышление и проактивная позиция — ты не ждешь задач, а предлагаешь решения;</p> </li> <li> <p>Творческий подход и желание делать мир ЛУЧШЕ своей работой (у нас это не просто слова);</p> </li> <li> <p>Высшее техническое образование;</p> </li> <li> <p>Английский язык на уровне <strong>Intermediate</strong> — этого достаточно, чтобы читать документацию;</p> </li> <li> <p>Желание работать в Agile-компании и разделять наши ценности.</p> </li> </ul> <p><strong>Будет плюсом:</strong> опыт работы с СУБД <strong>Firebird</strong> и/или <strong>MongoDB</strong>.</p>",
+  "inclusiveness_description": null,
+  "inclusiveness_types": [],
+  "branded_description": null,
+  "vacancy_constructor_template": null,
+  "key_skills": [],
+  "auto_response": {
+    "accept_auto_response": false
+  },
+  "accept_handicapped": false,
+  "accept_kids": false,
+  "age_restriction": null,
+  "archived": false,
+  "response_url": null,
+  "specializations": [],
+  "professional_roles": [
+    {
+      "id": "96",
+      "name": "Программист, разработчик"
+    }
+  ],
+  "code": null,
+  "hidden": false,
+  "quick_responses_allowed": false,
+  "driver_license_types": [],
+  "accept_incomplete_resumes": false,
+  "employer": {
+    "id": "10321220",
+    "name": "Суханов Вячеслав Андреевич",
+    "url": "https://api.hh.ru/employers/10321220",
+    "alternate_url": "https://hh.ru/employer/10321220",
+    "logo_urls": {
+      "original": "https://img.hhcdn.ru/employer-logo-original/1453190.png",
+      "90": "https://img.hhcdn.ru/employer-logo/7432381.png",
+      "240": "https://img.hhcdn.ru/employer-logo/7432382.png"
+    },
+    "vacancies_url": "https://api.hh.ru/vacancies?employer_id=10321220",
+    "country_id": 1,
+    "accredited_it_employer": false,
+    "trusted": true,
+    "is_identified_by_esia": false,
+    "employer_on_additional_check": false
+  },
+  "published_at": "2026-07-10T14:37:27+0300",
+  "created_at": "2026-07-10T14:37:27+0300",
+  "initial_created_at": "2026-07-10T14:37:27+0300",
+  "negotiations_url": null,
+  "suitable_resumes_url": null,
+  "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135071051",
+  "has_test": false,
+  "test": null,
+  "alternate_url": "https://hh.ru/vacancy/135071051",
+  "accept_temporary": true,
+  "languages": [],
+  "approved": true,
+  "employment_form": {
+    "id": "FULL",
+    "name": "Полная"
+  },
+  "fly_in_fly_out_duration": [],
+  "accept_labor_contract": true,
+  "civil_law_contracts": [
+    {
+      "id": "INDIVIDUAL_ENTREPRENEUR",
+      "name": "с ИП"
+    }
+  ],
+  "internship": false,
+  "night_shifts": false,
+  "work_format": [
+    {
+      "id": "REMOTE",
+      "name": "Удалённо"
+    }
+  ],
+  "work_schedule_by_days": [
+    {
+      "id": "FIVE_ON_TWO_OFF",
+      "name": "5/2"
+    }
+  ],
+  "working_hours": [
+    {
+      "id": "HOURS_8",
+      "name": "8 часов"
+    }
+  ],
+  "closed_for_applicants": false
+}

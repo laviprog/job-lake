@@ -2,7 +2,7 @@
 name = "joblake-pipeline"
 version = "0.1.0"
 description = "Airflow DAGs and Spark jobs (dev-time dependencies)"
-requires-python = "==3.14.*"
+requires-python = "==3.13.*"
 dependencies = []
 
 [dependency-groups]

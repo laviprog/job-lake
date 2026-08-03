@@ -3,17 +3,28 @@ name = "joblake-collector"
 version = "0.1.0"
 description = "..."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
-    "joblake-common",
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.13.4",
+    "pyiceberg[pyarrow]>=0.11.1",
+    "tenacity>=9.1.4",
+    "typer>=0.26.8",
 ]
 
-[tool.uv.sources]
-joblake-common = { workspace = true }
+[project.scripts]
+collector = "joblake_collector.main:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pyiceberg[sql-sqlite]>=0.11.1",
+    "respx>=0.23.1",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/joblake_collector"]

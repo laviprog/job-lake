@@ -1,5 +1,5 @@
 # build context is the repository root (see docker-compose.yml)
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim
+FROM ghcr.io/astral-sh/uv:python3.13-trixie-slim
 
 WORKDIR /app
 
@@ -21,4 +21,10 @@ RUN uv sync --frozen --no-dev --package joblake-collector
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
-CMD ["python", "-m", "joblake_collector.main"]
+# non-root runtime (one-shot task container, no writes to /app)
+RUN useradd --system --uid 1000 collector && chown -R collector:collector /app
+USER collector
+
+# no default source: the orchestrator picks one via `command="run --source hh|habr_career"`
+ENTRYPOINT ["collector"]
+CMD ["--help"]

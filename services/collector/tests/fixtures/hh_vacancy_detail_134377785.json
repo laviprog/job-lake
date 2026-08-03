@@ -1,0 +1,220 @@
+{
+  "id": "134377785",
+  "premium": false,
+  "billing_type": {
+    "id": "standard_plus",
+    "name": "Стандарт плюс"
+  },
+  "relations": [],
+  "name": "Frontend-разработчик (Next.js)",
+  "insider_interview": null,
+  "response_letter_required": false,
+  "area": {
+    "id": "1",
+    "name": "Москва",
+    "url": "https://api.hh.ru/areas/1"
+  },
+  "salary": {
+    "from": 160000,
+    "to": null,
+    "currency": "RUR",
+    "gross": false
+  },
+  "salary_range": {
+    "from": 160000,
+    "to": null,
+    "currency": "RUR",
+    "gross": false,
+    "mode": {
+      "id": "MONTH",
+      "name": "За месяц"
+    },
+    "frequency": {
+      "id": "MONTHLY",
+      "name": "Раз в месяц"
+    }
+  },
+  "type": {
+    "id": "open",
+    "name": "Открытая"
+  },
+  "address": {
+    "city": null,
+    "street": null,
+    "building": null,
+    "lat": null,
+    "lng": null,
+    "description": null,
+    "raw": null,
+    "metro": {
+      "station_name": "Китай-город",
+      "line_name": "Калужско-Рижская",
+      "station_id": "6.50",
+      "line_id": "6",
+      "lat": 55.756498,
+      "lng": 37.631326,
+      "hex_color": "F07E24"
+    },
+    "metro_stations": [
+      {
+        "station_name": "Китай-город",
+        "line_name": "Калужско-Рижская",
+        "station_id": "6.50",
+        "line_id": "6",
+        "lat": 55.756498,
+        "lng": 37.631326,
+        "hex_color": "F07E24"
+      },
+      {
+        "station_name": "Охотный ряд",
+        "line_name": "Сокольническая",
+        "station_id": "1.98",
+        "line_id": "1",
+        "lat": 55.757228,
+        "lng": 37.615078,
+        "hex_color": "E42313"
+      },
+      {
+        "station_name": "Площадь Революции",
+        "line_name": "Арбатско-Покровская",
+        "station_id": "3.100",
+        "line_id": "3",
+        "lat": 55.756741,
+        "lng": 37.62236,
+        "hex_color": "0072BA"
+      }
+    ],
+    "can_edit": false
+  },
+  "allow_messages": true,
+  "experience": {
+    "id": "between3And6",
+    "name": "От 3 до 6 лет"
+  },
+  "department": null,
+  "show_contacts": false,
+  "contacts": null,
+  "description": "<h2>Кто мы и что делаем</h2> <p>Зерно-Агрегатор — продуктовая IT-компания, мы создаём цифровые решения для агробизнеса. Наши продукты упрощают торговлю зерном и помогают оптимизировать его хранение и переработку. Мы сотрудничаем с ведущими агрокомпаниями России и зарубежья. Наша цель — быстро и качественно решать задачи клиентов, используя современные подходы к разработке</p> <p><em>Мы расширяем команду для разработки нового продукта</em><br /><br /><strong>Технологии которые мы используем: </strong><br />- TypeScript, React,Next.js, GraphQL, Docker<br />- antdesign, tailwind<br />- apollo/client, react-hook-form, zod<br />- Figma, GitLab, Jira, Discord<br /><br /><strong>Что вы будете делать:</strong><br />- Создавать комплексные приложения для автоматизации агробизнеса<br />- Делать сложные и наполненные функциональностью страницы<br />- Делать точную и адаптивную верстку согласно макетам<br />- Работать в небольшой команде cо стабильным циклом релизов<br />- Поддерживать высокое качество кода и делать регулярный рефакторинг</p> <p><strong>От вас потребуется:</strong><br />- Опыт использования React.js от 3 лет<br />- Опыт использования Typescript от 1 года<br />- Опыт использования Next.js от 1 года<br />- Умение использовать UI Kit<br />- Проактивность и коммуникация с командой<br />- Технический английский язык<br /><br /><strong>Будет плюсом:</strong><br />- Опыт с GraphQL/Apollo<br />- Опыт работы с zod<br />- Адаптивная верстка<br />- Playwright и любые другие инструменты тестирования<br />- Опыт работы с ReactNative</p> <p><strong>Мы предлагаем:</strong><br />- Рассматриваем гибридный формат сотрудничества<br />- Офис в центре Москвы, м. Площадь Революции<br /><br />Если вакансия вам интересна, после отклика напишите . В теме письма укажите точное название вакансии, а также прикрепите резюме — это позволит нам оперативно связаться с вами</p>",
+  "inclusiveness_description": null,
+  "inclusiveness_types": [],
+  "branded_description": null,
+  "vacancy_constructor_template": null,
+  "key_skills": [
+    {
+      "name": "TypeScript"
+    },
+    {
+      "name": "React"
+    },
+    {
+      "name": "Next.js"
+    },
+    {
+      "name": "GraphQL"
+    },
+    {
+      "name": "UIKit"
+    },
+    {
+      "name": "zod"
+    },
+    {
+      "name": "React Native"
+    },
+    {
+      "name": "Frontend"
+    },
+    {
+      "name": "Адаптивная верстка"
+    },
+    {
+      "name": "Playwright"
+    }
+  ],
+  "auto_response": {
+    "accept_auto_response": false
+  },
+  "accept_handicapped": false,
+  "accept_kids": false,
+  "age_restriction": null,
+  "archived": false,
+  "response_url": null,
+  "specializations": [],
+  "professional_roles": [
+    {
+      "id": "96",
+      "name": "Программист, разработчик"
+    }
+  ],
+  "code": null,
+  "hidden": false,
+  "quick_responses_allowed": false,
+  "driver_license_types": [],
+  "accept_incomplete_resumes": false,
+  "employer": {
+    "id": "5755622",
+    "name": "Зерно-Агрегатор",
+    "url": "https://api.hh.ru/employers/5755622",
+    "alternate_url": "https://hh.ru/employer/5755622",
+    "logo_urls": {
+      "original": "https://img.hhcdn.ru/employer-logo-original-round/6021156.png",
+      "90": "https://img.hhcdn.ru/employer-logo-round/6021157.png",
+      "240": "https://img.hhcdn.ru/employer-logo-round/6021158.png"
+    },
+    "vacancies_url": "https://api.hh.ru/vacancies?employer_id=5755622",
+    "country_id": 1,
+    "accredited_it_employer": false,
+    "trusted": true,
+    "is_identified_by_esia": false,
+    "employer_on_additional_check": false
+  },
+  "published_at": "2026-07-10T14:35:43+0300",
+  "created_at": "2026-07-10T14:35:43+0300",
+  "initial_created_at": "2026-06-19T14:35:43+0300",
+  "negotiations_url": null,
+  "suitable_resumes_url": null,
+  "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=134377785",
+  "has_test": false,
+  "test": null,
+  "alternate_url": "https://hh.ru/vacancy/134377785",
+  "accept_temporary": true,
+  "languages": [],
+  "approved": true,
+  "employment_form": {
+    "id": "FULL",
+    "name": "Полная"
+  },
+  "fly_in_fly_out_duration": [],
+  "accept_labor_contract": true,
+  "civil_law_contracts": [
+    {
+      "id": "INDIVIDUAL_ENTREPRENEUR",
+      "name": "с ИП"
+    }
+  ],
+  "internship": false,
+  "night_shifts": false,
+  "work_format": [
+    {
+      "id": "ON_SITE",
+      "name": "На месте работодателя"
+    },
+    {
+      "id": "HYBRID",
+      "name": "Гибрид"
+    }
+  ],
+  "work_schedule_by_days": [
+    {
+      "id": "FIVE_ON_TWO_OFF",
+      "name": "5/2"
+    }
+  ],
+  "working_hours": [
+    {
+      "id": "HOURS_8",
+      "name": "8 часов"
+    }
+  ],
+  "closed_for_applicants": false
+}
