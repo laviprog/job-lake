@@ -50,6 +50,14 @@ pre-commit: ## Run pre-commit hooks on all files
 build: ## Build the Docker image
 	$(COMPOSE) build
 
+.PHONY: build-jobs
+build-jobs: ## Build one-shot task images used by Airflow
+	$(COMPOSE) build collector
+
+.PHONY: bootstrap
+bootstrap: build-jobs ## First-time setup: build task images and start the stack
+	$(COMPOSE) up -d --build
+
 .PHONY: up
 up: ## Start the service in the background
 	$(COMPOSE) up -d

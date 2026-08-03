@@ -2,7 +2,7 @@ x-airflow-common: &airflow-common
   build: docker/airflow
   image: joblake/airflow:3.2.2
   environment: &airflow-common-env
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/airflow_db
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB_AIRFLOW:-airflow_db}
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
@@ -80,9 +80,15 @@ services:
     command: scheduler
     environment:
       <<: *airflow-common-env
+      # Environment-backed Airflow Connections, available only to the component
+      # executing DockerOperator tasks. DAGs access them through Jinja `conn.*`.
+      AIRFLOW_CONN_HH_API: >-
+        {"conn_type":"http","host":"https://api.hh.ru","password":"${HH_API_KEY:-}"}
+      AIRFLOW_CONN_JOBLAKE_STORAGE: >-
+        {"conn_type":"generic","login":"${RUSTFS_ACCESS_KEY:-admin}","password":"${RUSTFS_SECRET_KEY:-adminadmin}","extra":{"iceberg_rest_uri":"${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}","warehouse":"${JOBLAKE_WAREHOUSE:-joblake}","s3_endpoint":"${S3_ENDPOINT:-http://rustfs:9000}","region":"${AWS_REGION:-us-east-1}"}}
     networks:
       - job-lake-network
-      - docker-proxy-net
+      - docker-proxy-network
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -119,7 +125,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
-      - docker-proxy-net
+      - docker-proxy-network
     restart: unless-stopped
 
   rustfs:
@@ -166,8 +172,8 @@ services:
       - "127.0.0.1:8181:8181"
     environment: &lakekeeper-env
       LAKEKEEPER__PG_ENCRYPTION_KEY: ${LAKEKEEPER_PG_ENCRYPTION_KEY:-This-is-NOT-secure-change-me}
-      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
-      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@postgres:5432/lakekeeper_db
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB_LAKEKEEPER:-lakekeeper_db}
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://${POSTGRES_USER:-joblake}:${POSTGRES_PASSWORD:-joblake}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB_LAKEKEEPER:-lakekeeper_db}
       RUST_LOG: info
     command: [ "serve" ]
     networks:
@@ -272,14 +278,6 @@ services:
     ports:
       - "127.0.0.1:8000:8080"
       - "127.0.0.1:7077:7077"
-#    environment: &spark-common-env
-#      SPARK_NO_DAEMONIZE: "true"
-#      JOBLAKE_WAREHOUSE: ${JOBLAKE_WAREHOUSE:-joblake}
-#      ICEBERG_REST_URI: ${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}
-#      S3_ENDPOINT: ${S3_ENDPOINT:-http://rustfs:9000}
-#      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-admin}
-#      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
-#      AWS_REGION: ${AWS_REGION:-us-east-1}
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
     networks:
       - job-lake-network
@@ -300,7 +298,6 @@ services:
     image: joblake/spark:4.1.2
     ports:
       - "127.0.0.1:8081:8081"
-#    environment: *spark-common-env
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     networks:
       - job-lake-network
@@ -330,46 +327,33 @@ services:
       start_period: 30s
     restart: unless-stopped
 
-  agent:
+  # build and check
+  collector:
     build:
       context: .
-      dockerfile: services/agent/Dockerfile
-    image: joblake/agent:0.0.1
-    ports:
-      - "127.0.0.1:8088:8080"
+      dockerfile: services/collector/Dockerfile
+    image: joblake/collector:0.0.1
+    profiles:
+      - jobs
+    environment:
+      ICEBERG_REST_URI: ${ICEBERG_REST_URI:-http://lakekeeper:8181/catalog}
+      JOBLAKE_WAREHOUSE: ${JOBLAKE_WAREHOUSE:-joblake}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://rustfs:9000}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-adminadmin}
+      HH_API_KEY: "${HH_API_KEY:-}"
     networks:
       - job-lake-network
     depends_on:
-      trino:
-        condition: service_healthy
-#    healthcheck:
-#      test: [ "CMD", "curl", "-f", "http://localhost:8080/healthcheck" ]
-#      interval: 10s
-#      timeout: 10s
-#      retries: 10
-#      start_period: 30s
-    restart: unless-stopped
-
-  dashboard:
-    build:
-      context: .
-      dockerfile: services/dashboard/Dockerfile
-    image: joblake/dashboard:0.0.1
-    ports:
-      - "127.0.0.1:8501:8501"
-    networks:
-      - job-lake-network
-    depends_on:
-      trino:
-        condition: service_healthy
-#      agent:
-#        condition: service_healthy
-    restart: unless-stopped
+      lakekeeper-warehouse:
+        condition: service_completed_successfully
+    restart: "no"
 
 networks:
   job-lake-network:
     name: job-lake-network
     driver: bridge
-  docker-proxy-net:
-    name: docker-proxy-net
+  docker-proxy-network:
+    name: docker-proxy-network
     internal: true

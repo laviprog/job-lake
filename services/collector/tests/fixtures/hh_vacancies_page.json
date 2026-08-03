@@ -1,0 +1,1258 @@
+{
+  "items": [
+    {
+      "id": "132485623",
+      "premium": false,
+      "name": "Ведущий разработчик 1С (ERP / High-load)",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "1",
+        "name": "Москва",
+        "url": "https://api.hh.ru/areas/1"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Москва",
+        "street": "Калужско-Рижская линия",
+        "building": null,
+        "lat": 55.844597,
+        "lng": 37.637811,
+        "description": null,
+        "raw": "Москва, Калужско-Рижская линия",
+        "metro": {
+          "station_name": "Ботанический сад",
+          "line_name": "Калужско-Рижская",
+          "station_id": "6.24",
+          "line_id": "6",
+          "lat": 55.844597,
+          "lng": 37.637811,
+          "hex_color": "F07E24"
+        },
+        "metro_stations": [
+          {
+            "station_name": "Ботанический сад",
+            "line_name": "Калужско-Рижская",
+            "station_id": "6.24",
+            "line_id": "6",
+            "lat": 55.844597,
+            "lng": 37.637811,
+            "hex_color": "F07E24"
+          },
+          {
+            "station_name": "Ботанический сад",
+            "line_name": "МЦК",
+            "station_id": "95.517",
+            "line_id": "95",
+            "lat": 55.845556,
+            "lng": 37.640278,
+            "hex_color": "CC4C6E"
+          },
+          {
+            "station_name": "Ростокино",
+            "line_name": "МЦК",
+            "station_id": "95.518",
+            "line_id": "95",
+            "lat": 55.839444,
+            "lng": 37.667778,
+            "hex_color": "CC4C6E"
+          },
+          {
+            "station_name": "Свиблово",
+            "line_name": "Калужско-Рижская",
+            "station_id": "6.129",
+            "line_id": "6",
+            "lat": 55.855558,
+            "lng": 37.653379,
+            "hex_color": "F07E24"
+          }
+        ],
+        "id": "25446098"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:42:58+0300",
+      "created_at": "2026-07-10T14:42:58+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=132485623",
+      "branding": {
+        "type": "MAKEUP",
+        "tariff": null
+      },
+      "show_logo_in_search": true,
+      "show_contacts": false,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/132485623?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/132485623",
+      "relations": [],
+      "employer": {
+        "id": "2765",
+        "name": "Адвирос",
+        "url": "https://api.hh.ru/employers/2765",
+        "alternate_url": "https://hh.ru/employer/2765",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1467690.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7490358.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7490359.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=2765",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Реальный High-load.  Глубоко знаете внутреннее устройство 1С:ERP (цепочки документов, регистры).  Умеете работать с MS SQL Server на...",
+        "responsibility": "Сложный ландшафт.  Развивать и поддерживать ядро системы на базе 1С:ERP 2.5.  Проектировать и внедрять интеграции (используем HTTP..."
+      },
+      "contacts": null,
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "HYBRID",
+          "name": "Гибрид"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between3And6",
+        "name": "От 3 до 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "135071931",
+      "premium": false,
+      "name": "Программист",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "5057",
+        "name": "Тучково (Московская область)",
+        "url": "https://api.hh.ru/areas/5057"
+      },
+      "salary": {
+        "from": 65000,
+        "to": null,
+        "currency": "RUR",
+        "gross": false
+      },
+      "salary_range": {
+        "from": 65000,
+        "to": null,
+        "currency": "RUR",
+        "gross": false,
+        "mode": {
+          "id": "MONTH",
+          "name": "За месяц"
+        },
+        "frequency": null
+      },
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "поселок городского типа Тучково",
+        "street": "Парковая улица",
+        "building": "25",
+        "lat": 55.604834,
+        "lng": 36.456617,
+        "description": null,
+        "raw": "поселок городского типа Тучково, Парковая улица, 25",
+        "metro": null,
+        "metro_stations": [],
+        "id": "499094"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:41:28+0300",
+      "created_at": "2026-07-10T14:41:28+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135071931",
+      "show_contacts": true,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/135071931?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/135071931",
+      "relations": [],
+      "employer": {
+        "id": "1825430",
+        "name": "ГБУЗ Московской Области Рузская Больница",
+        "url": "https://api.hh.ru/employers/1825430",
+        "alternate_url": "https://hh.ru/employer/1825430",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original-round/6468692.jpeg",
+          "90": "https://img.hhcdn.ru/employer-logo-round/6468693.jpeg",
+          "240": "https://img.hhcdn.ru/employer-logo-round/6468694.jpeg"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=1825430",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Высшее техническое образование. Желателен опыт работы в медицинской организации в сфере ИТ. Опыт администрирования ОС на базе Windows. Linux. ",
+        "responsibility": "Сопровождение программ, действующих в медицинской организации. (Установка, настройка, обновление программных продуктов). Обучение и поддержка пользователей. Решение технических проблем. "
+      },
+      "contacts": {
+        "name": null,
+        "phones": []
+      },
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": false,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between1And3",
+        "name": "От 1 года до 3 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "135071051",
+      "premium": false,
+      "name": "Middle / Middle+ Fullstack Developer",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "159",
+        "name": "Астана",
+        "url": "https://api.hh.ru/areas/159"
+      },
+      "salary": {
+        "from": null,
+        "to": 3500,
+        "currency": "EUR",
+        "gross": false
+      },
+      "salary_range": {
+        "from": null,
+        "to": 3500,
+        "currency": "EUR",
+        "gross": false,
+        "mode": {
+          "id": "MONTH",
+          "name": "За месяц"
+        },
+        "frequency": {
+          "id": "TWICE_PER_MONTH",
+          "name": "Два раза в месяц"
+        }
+      },
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": null,
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:37:27+0300",
+      "created_at": "2026-07-10T14:37:27+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135071051",
+      "show_contacts": false,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/135071051?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/135071051",
+      "relations": [],
+      "employer": {
+        "id": "10321220",
+        "name": "Суханов Вячеслав Андреевич",
+        "url": "https://api.hh.ru/employers/10321220",
+        "alternate_url": "https://hh.ru/employer/10321220",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1453190.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7432381.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7432382.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=10321220",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Опыт разработки от 3-х лет. Отличное владение любым JS-фреймворком (мы отдадим предпочтение Vue.js). Технический склад ума, системное мышление...",
+        "responsibility": "Разрабатывать и развивать интерфейсы нашей платформы, используя Vue.js (у нас в ходу также Quasar Framework и DevExtreme). Работать в связке..."
+      },
+      "contacts": null,
+      "accept_temporary": true,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "REMOTE",
+          "name": "Удалённо"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [
+        {
+          "id": "INDIVIDUAL_ENTREPRENEUR",
+          "name": "с ИП"
+        }
+      ],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between3And6",
+        "name": "От 3 до 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "135070816",
+      "premium": false,
+      "name": "Инженер-программист",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "3901",
+        "name": "Солнечнодольск",
+        "url": "https://api.hh.ru/areas/3901"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "посёлок Солнечнодольск",
+        "street": "Техническая улица",
+        "building": "14",
+        "lat": 45.31188,
+        "lng": 41.513395,
+        "description": null,
+        "raw": "посёлок Солнечнодольск, Техническая улица, 14",
+        "metro": null,
+        "metro_stations": [],
+        "id": "17263725"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:35:47+0300",
+      "created_at": "2026-07-10T14:35:47+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135070816",
+      "show_contacts": true,
+      "closed_for_applicants": false,
+      "insider_interview": {
+        "id": "33554",
+        "url": "https://hh.ru/interview/33554?employerId=1279490"
+      },
+      "url": "https://api.hh.ru/vacancies/135070816?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/135070816",
+      "relations": [],
+      "employer": {
+        "id": "1279490",
+        "name": "ОГК-2, Вторая генерирующая компания оптового рынка электроэнергии",
+        "url": "https://api.hh.ru/employers/1279490",
+        "alternate_url": "https://hh.ru/employer/1279490",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1389343.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7177159.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7177160.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=1279490",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Наличие высшего профессионального образования по направлению деятельности. Опыт работы не менее года на аналогичных должностях.",
+        "responsibility": "Выполнение работ по техническому обслуживанию, наладке, испытаниям закрепленного оборудования. Контроль качества выполнения ремонтных и наладочных работ на закрепленном за участком..."
+      },
+      "contacts": {
+        "name": null,
+        "phones": []
+      },
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": true,
+      "experience": {
+        "id": "between1And3",
+        "name": "От 1 года до 3 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "134377785",
+      "premium": false,
+      "name": "Frontend-разработчик (Next.js)",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "1",
+        "name": "Москва",
+        "url": "https://api.hh.ru/areas/1"
+      },
+      "salary": {
+        "from": 160000,
+        "to": null,
+        "currency": "RUR",
+        "gross": false
+      },
+      "salary_range": {
+        "from": 160000,
+        "to": null,
+        "currency": "RUR",
+        "gross": false,
+        "mode": {
+          "id": "MONTH",
+          "name": "За месяц"
+        },
+        "frequency": {
+          "id": "MONTHLY",
+          "name": "Раз в месяц"
+        }
+      },
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": null,
+        "street": null,
+        "building": null,
+        "lat": null,
+        "lng": null,
+        "description": null,
+        "raw": null,
+        "metro": {
+          "station_name": "Китай-город",
+          "line_name": "Калужско-Рижская",
+          "station_id": "6.50",
+          "line_id": "6",
+          "lat": 55.756498,
+          "lng": 37.631326,
+          "hex_color": "F07E24"
+        },
+        "metro_stations": [
+          {
+            "station_name": "Китай-город",
+            "line_name": "Калужско-Рижская",
+            "station_id": "6.50",
+            "line_id": "6",
+            "lat": 55.756498,
+            "lng": 37.631326,
+            "hex_color": "F07E24"
+          },
+          {
+            "station_name": "Охотный ряд",
+            "line_name": "Сокольническая",
+            "station_id": "1.98",
+            "line_id": "1",
+            "lat": 55.757228,
+            "lng": 37.615078,
+            "hex_color": "E42313"
+          },
+          {
+            "station_name": "Площадь Революции",
+            "line_name": "Арбатско-Покровская",
+            "station_id": "3.100",
+            "line_id": "3",
+            "lat": 55.756741,
+            "lng": 37.62236,
+            "hex_color": "0072BA"
+          }
+        ],
+        "id": "6762321"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:35:43+0300",
+      "created_at": "2026-07-10T14:35:43+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=134377785",
+      "show_contacts": false,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/134377785?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/134377785",
+      "relations": [],
+      "employer": {
+        "id": "5755622",
+        "name": "Зерно-Агрегатор",
+        "url": "https://api.hh.ru/employers/5755622",
+        "alternate_url": "https://hh.ru/employer/5755622",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original-round/6021156.png",
+          "90": "https://img.hhcdn.ru/employer-logo-round/6021157.png",
+          "240": "https://img.hhcdn.ru/employer-logo-round/6021158.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=5755622",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "apollo/client, react-hook-form, zod. - Figma, GitLab, Jira, Discord. От вас потребуется: - Опыт использования React.js от 3 лет. - ",
+        "responsibility": "Создавать комплексные приложения для автоматизации агробизнеса. - Делать сложные и наполненные функциональностью страницы. - Делать точную и адаптивную верстку согласно макетам. - "
+      },
+      "contacts": null,
+      "accept_temporary": true,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        },
+        {
+          "id": "HYBRID",
+          "name": "Гибрид"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [
+        {
+          "id": "INDIVIDUAL_ENTREPRENEUR",
+          "name": "с ИП"
+        }
+      ],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between3And6",
+        "name": "От 3 до 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "133517090",
+      "premium": false,
+      "name": "1C Developer (ERP / Automation)",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "194",
+        "name": "Усть-Каменогорск",
+        "url": "https://api.hh.ru/areas/194"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Усть-Каменогорск",
+        "street": "улица Тохтарова",
+        "building": "51",
+        "lat": 49.948272,
+        "lng": 82.618883,
+        "description": null,
+        "raw": "Усть-Каменогорск, улица Тохтарова, 51",
+        "metro": null,
+        "metro_stations": [],
+        "id": "4729586"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:35:28+0300",
+      "created_at": "2026-07-10T14:35:28+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=133517090",
+      "show_contacts": true,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/133517090?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/133517090",
+      "relations": [],
+      "employer": {
+        "id": "2387522",
+        "name": "Сей-Нар",
+        "url": "https://api.hh.ru/employers/2387522",
+        "alternate_url": "https://hh.ru/employer/2387522",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original-round/3064995.jpeg",
+          "90": "https://img.hhcdn.ru/employer-logo-round/3064996.jpeg",
+          "240": "https://img.hhcdn.ru/employer-logo-round/3064997.jpeg"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=2387522",
+        "country_id": 3,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "опыт разработки в 1С от 1 года. — уверенная работа с типовыми и нетиповыми конфигурациями. — понимание механизмов обновлений и интеграций. — ",
+        "responsibility": "разработка и доработка на платформе 1С 8.x. — работа с ERP, КА, Бухгалтерией, ЗУП. — написание и оптимизация сложных запросов. — "
+      },
+      "contacts": {
+        "name": null,
+        "phones": []
+      },
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between1And3",
+        "name": "От 1 года до 3 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "135070642",
+      "premium": false,
+      "name": "Начальник Отдела сопровождения бизнес‑приложений",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "112",
+        "name": "Ярославль",
+        "url": "https://api.hh.ru/areas/112"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Ярославль",
+        "street": "Которосльная набережная",
+        "building": "57",
+        "lat": 57.616876,
+        "lng": 39.861555,
+        "description": null,
+        "raw": "Ярославль, Которосльная набережная, 57",
+        "metro": null,
+        "metro_stations": [],
+        "id": "19923034"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:35:05+0300",
+      "created_at": "2026-07-10T14:35:05+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135070642",
+      "show_contacts": true,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/135070642?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/135070642",
+      "relations": [],
+      "employer": {
+        "id": "37151",
+        "name": "ФОРА-БАНК, АКБ",
+        "url": "https://api.hh.ru/employers/37151",
+        "alternate_url": "https://hh.ru/employer/37151",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1474435.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7823298.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7823299.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=37151",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Высшее техническое образование (математика, физика, информатика, инженерные специальности). Опыт работы в ИТ‑подразделениях банка или профильных компаниях от 3–5...",
+        "responsibility": "Обеспечение бесперебойного функционирования АБС Diasoft и интегрированных с ней решений, выполнение регламентных процедур и мониторинг работоспособности систем. Организация процессов управления..."
+      },
+      "contacts": {
+        "name": null,
+        "phones": []
+      },
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "moreThan6",
+        "name": "Более 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "135070386",
+      "premium": false,
+      "name": "Начальник Отдела сопровождения бизнес‑приложений",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "43",
+        "name": "Калуга",
+        "url": "https://api.hh.ru/areas/43"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Калуга",
+        "street": "улица Кирова",
+        "building": "2",
+        "lat": 54.515053,
+        "lng": 36.245234,
+        "description": null,
+        "raw": "Калуга, улица Кирова, 2",
+        "metro": null,
+        "metro_stations": [],
+        "id": "23326496"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:34:14+0300",
+      "created_at": "2026-07-10T14:34:14+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=135070386",
+      "show_contacts": true,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/135070386?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/135070386",
+      "relations": [],
+      "employer": {
+        "id": "37151",
+        "name": "ФОРА-БАНК, АКБ",
+        "url": "https://api.hh.ru/employers/37151",
+        "alternate_url": "https://hh.ru/employer/37151",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1474435.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7823298.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7823299.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=37151",
+        "country_id": 1,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Высшее техническое образование (математика, физика, информатика, инженерные специальности). Опыт работы в ИТ‑подразделениях банка или профильных компаниях от 3–5...",
+        "responsibility": "Обеспечение бесперебойного функционирования АБС Diasoft и интегрированных с ней решений, выполнение регламентных процедур и мониторинг работоспособности систем. Организация процессов управления..."
+      },
+      "contacts": {
+        "name": null,
+        "phones": []
+      },
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "moreThan6",
+        "name": "Более 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "133200908",
+      "premium": false,
+      "name": "Технический лидер Golang разработки",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "1",
+        "name": "Москва",
+        "url": "https://api.hh.ru/areas/1"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Москва",
+        "street": "Малая Пироговская улица",
+        "building": "16",
+        "lat": 55.728297,
+        "lng": 37.566593,
+        "description": null,
+        "raw": "Москва, Малая Пироговская улица, 16",
+        "metro": {
+          "station_name": "Спортивная",
+          "line_name": "Сокольническая",
+          "station_id": "1.135",
+          "line_id": "1",
+          "lat": 55.722388,
+          "lng": 37.562041,
+          "hex_color": "E42313"
+        },
+        "metro_stations": [
+          {
+            "station_name": "Спортивная",
+            "line_name": "Сокольническая",
+            "station_id": "1.135",
+            "line_id": "1",
+            "lat": 55.722388,
+            "lng": 37.562041,
+            "hex_color": "E42313"
+          }
+        ],
+        "id": "15207122"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:33:59+0300",
+      "created_at": "2026-07-10T14:33:59+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=133200908",
+      "branding": {
+        "type": "MAKEUP",
+        "tariff": null
+      },
+      "show_logo_in_search": true,
+      "show_contacts": false,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/133200908?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/133200908",
+      "relations": [],
+      "employer": {
+        "id": "3073329",
+        "name": "ИТ-Экспертиза",
+        "url": "https://api.hh.ru/employers/3073329",
+        "alternate_url": "https://hh.ru/employer/3073329",
+        "logo_urls": {
+          "original": "https://img.hhcdn.ru/employer-logo-original/1399992.png",
+          "90": "https://img.hhcdn.ru/employer-logo/7219739.png",
+          "240": "https://img.hhcdn.ru/employer-logo/7219740.png"
+        },
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=3073329",
+        "country_id": 1,
+        "accredited_it_employer": true,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "Опыт разработки на Go от 6 лет. Высшее оконченное техническое образование. Навык выстраивания работы команды разработки от 5 человек. ",
+        "responsibility": "Контроль удалённых рабочих мест и активное реагирования на несоответствие профилям безопасности. Управление маршрутами VPN (Российские вендоры) в соответствии с уровнем..."
+      },
+      "contacts": null,
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "ON_SITE",
+          "name": "На месте работодателя"
+        },
+        {
+          "id": "REMOTE",
+          "name": "Удалённо"
+        },
+        {
+          "id": "HYBRID",
+          "name": "Гибрид"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": false,
+      "civil_law_contracts": [],
+      "night_shifts": false,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": true,
+      "experience": {
+        "id": "moreThan6",
+        "name": "Более 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    },
+    {
+      "id": "134754537",
+      "premium": false,
+      "name": "Senior .NET/React Developer",
+      "department": null,
+      "has_test": false,
+      "response_letter_required": false,
+      "area": {
+        "id": "2759",
+        "name": "Ташкент",
+        "url": "https://api.hh.ru/areas/2759"
+      },
+      "salary": null,
+      "salary_range": null,
+      "type": {
+        "id": "open",
+        "name": "Открытая"
+      },
+      "address": {
+        "city": "Ташкент",
+        "street": "Яшнабадский район, улица Махтумкули",
+        "building": "114А",
+        "lat": 41.302799,
+        "lng": 69.31478,
+        "description": null,
+        "raw": "Ташкент, Яшнабадский район, улица Махтумкули, 114А",
+        "metro": null,
+        "metro_stations": [],
+        "id": "27007574"
+      },
+      "response_url": null,
+      "sort_point_distance": null,
+      "published_at": "2026-07-10T14:33:55+0300",
+      "created_at": "2026-07-10T14:33:55+0300",
+      "archived": false,
+      "apply_alternate_url": "https://hh.ru/applicant/vacancy_response?vacancyId=134754537",
+      "show_contacts": false,
+      "closed_for_applicants": false,
+      "insider_interview": null,
+      "url": "https://api.hh.ru/vacancies/134754537?host=hh.ru",
+      "alternate_url": "https://hh.ru/vacancy/134754537",
+      "relations": [],
+      "employer": {
+        "id": "12723302",
+        "name": "TRUSS GLOBAL TAS",
+        "url": "https://api.hh.ru/employers/12723302",
+        "alternate_url": "https://hh.ru/employer/12723302",
+        "logo_urls": null,
+        "vacancies_url": "https://api.hh.ru/vacancies?employer_id=12723302",
+        "country_id": 6,
+        "accredited_it_employer": false,
+        "trusted": true,
+        "employer_on_additional_check": false
+      },
+      "snippet": {
+        "requirement": "The ideal candidate has expert-level command of .NET and C#, paired with solid full-stack development experience. ",
+        "responsibility": "Our client is a leading provider of cloud-based enterprise software. Their shipping and logistics software is easy to use..."
+      },
+      "contacts": null,
+      "accept_temporary": false,
+      "fly_in_fly_out_duration": [],
+      "work_format": [
+        {
+          "id": "REMOTE",
+          "name": "Удалённо"
+        }
+      ],
+      "working_hours": [
+        {
+          "id": "HOURS_8",
+          "name": "8 часов"
+        }
+      ],
+      "work_schedule_by_days": [
+        {
+          "id": "FIVE_ON_TWO_OFF",
+          "name": "5/2"
+        }
+      ],
+      "accept_labor_contract": true,
+      "civil_law_contracts": [],
+      "night_shifts": true,
+      "professional_roles": [
+        {
+          "id": "96",
+          "name": "Программист, разработчик"
+        }
+      ],
+      "accept_incomplete_resumes": false,
+      "experience": {
+        "id": "between3And6",
+        "name": "От 3 до 6 лет"
+      },
+      "employment_form": {
+        "id": "FULL",
+        "name": "Полная"
+      },
+      "internship": false,
+      "adv_response_url": null,
+      "is_adv_vacancy": false,
+      "adv_context": null
+    }
+  ],
+  "found": 7738,
+  "pages": 200,
+  "page": 0,
+  "per_page": 10,
+  "clusters": null,
+  "arguments": null,
+  "fixes": null,
+  "suggests": null,
+  "alternate_url": "https://hh.ru/search/vacancy?enable_snippets=true&items_on_page=10&order_by=publication_time&professional_role=96"
+}

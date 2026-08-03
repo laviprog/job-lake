@@ -1,10 +1,8 @@
-from joblake_common import configure_logging
-
-from joblake_collector.config import settings
+from joblake_collector.cli import app
 
 
 def main() -> None:
-    configure_logging("joblake_collector", settings)
+    app()
 
 
 if __name__ == "__main__":

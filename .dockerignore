@@ -47,6 +47,7 @@ htmlcov/
 # Local runtime data & secrets
 data/
 .env
+.env.*
 
 # OS files
 .DS_Store
